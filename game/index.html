@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="hud-title">THE CLOCKMAKER'S VAULT</div>
+    <div class="hud-stat" id="hud-locks" title="Door locks opened">Locks 0 / 3</div>
+    <div class="hud-stat" id="hud-time" title="Time in the room">00:00</div>
+    <div class="hud-actions">
+      <button type="button" id="btn-hint" class="hud-btn">Hint</button>
+      <button type="button" id="btn-sound" class="hud-btn" aria-pressed="true">Sound On</button>
+      <button type="button" id="btn-restart" class="hud-btn">Restart</button>
+    </div>
+  </header>
+
+  <section id="room-wrap">
+    <canvas id="room" width="1280" height="648" aria-label="The vault room: bookshelf, painting, clock, window, desk, safe, rug and a door with three locks"></canvas>
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <div id="title-screen" class="screen">
+      <p class="screen-kicker">AN ESCAPE ROOM IN ONE FRAME</p>
+      <h1>The Clockmaker's<br>Vault</h1>
+      <p class="screen-tagline">One room. Three locks. Every answer is already in plain sight.</p>
+      <button type="button" id="btn-start" class="primary-btn big">Step Inside</button>
+      <p class="screen-help">Click anything that catches your eye. Keys: 1–6 hold an item · H hint · M sound · Esc close</p>
+    </div>
+
+    <div id="win-screen" class="screen hidden">
+      <p class="screen-kicker">THE DOOR SWINGS WIDE</p>
+      <h1 class="escaped">ESCAPED</h1>
+      <div id="win-stats" class="win-stats"></div>
+      <button type="button" id="btn-again" class="primary-btn big">Play Again</button>
+    </div>
+  </section>
+
+  <footer id="inventory-bar">
+    <div class="inventory-label">INVENTORY</div>
+    <div id="inventory"></div>
+    <p id="inventory-blurb"></p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
